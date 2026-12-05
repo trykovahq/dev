@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kova Dev — Fast, 100% Private Developer Tools</title>
+  <meta name="description" content="Format JSON, decode JWT tokens, and encode Base64 instantly in your browser. Zero tracking, zero server uploads." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>Kova <span style="color:#10b981;">Dev</span></h1>
+      <span class="badge">100% Client-Side • Zero Data Sent</span>
+    </header>
+    <div class="tabs">
+      <button class="tab active" onclick="showTab('pJson', this)">{ } JSON Formatter</button>
+      <button class="tab" onclick="showTab('pJwt', this)">🔑 JWT Decoder</button>
+      <button class="tab" onclick="showTab('pB64', this)">⚡ Base64</button>
+    </div><div id="pJson" class="box panel">
+      <div class="grid">
+        <textarea id="jsonIn" placeholder='Paste raw JSON here... e.g. {"name":"Kova","fast":true}'></textarea>
+        <textarea id="jsonOut" readonly placeholder="Formatted output..."></textarea>
+      </div>
+      <div class="btns">
+        <button class="act" onclick="formatJSON(2)">Format (2 Spaces)</button>
+        <button class="sec" onclick="formatJSON(0)">Minify</button>
+        <button class="sec" onclick="copyOut('jsonOut')">Copy Output</button>
+      </div>
+      <div id="jsonSt" class="status"></div>
+    </div><div id="pJwt" class="box panel" style="display:none;">
+      <div class="grid">
+        <textarea id="jwtIn" placeholder="Paste JWT token (eyJhbGci...)"></textarea>
+        <textarea id="jwtOut" readonly placeholder="Decoded Header & Payload..."></textarea>
+      </div>
+      <div class="btns">
+        <button class="act" onclick="decodeJWT()">Decode Token</button>
+        <button class="sec" onclick="copyOut('jwtOut')">Copy JSON</button>
+      </div>
+      <div id="jwtSt" class="status"></div>
+    </div><div id="pB64" class="box panel" style="display:none;">
+      <div class="grid">
+        <textarea id="b64In" placeholder="Enter plain text or Base64 string..."></textarea>
+        <textarea id="b64Out" readonly placeholder="Result..."></textarea>
+      </div>
+      <div class="btns">
+        <button class="act" onclick="runB64(true)">Encode</button>
+        <button class="sec" onclick="runB64(false)">Decode</button>
+        <button class="sec" onclick="copyOut('b64Out')">Copy Result</button>
+      </div>
+      <div id="b64St" class="status"></div>
+    </div>
+  </div>
+  <script src="tools.js"></script>
+</body>
+</html>
