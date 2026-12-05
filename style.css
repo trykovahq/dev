@@ -1,0 +1,21 @@
+:root { --bg: #090b10; --card: #121620; --in: #0c0f16; --bd: #222836; --ac: #10b981; --txt: #f3f4f6; --mut: #9ca3af; }
+* { box-sizing: border-box; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+body { margin: 0; background: var(--bg); color: var(--txt); padding: 14px; }
+.wrap { max-width: 1100px; margin: auto; }
+header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--bd); padding-bottom: 12px; margin-bottom: 16px; flex-wrap: wrap; gap: 10px; }
+h1 { margin: 0; font-size: 1.35rem; font-family: system-ui, sans-serif; }
+.badge { background: rgba(16,185,129,0.15); color: #34d399; padding: 3px 9px; border-radius: 99px; font-size: 0.72rem; }
+.tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 16px; }
+.tab { background: var(--card); color: var(--mut); border: 1px solid var(--bd); padding: 8px 14px; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 0.82rem; }
+.tab.active { background: var(--ac); color: #052e16; border-color: var(--ac); }
+.box { background: var(--card); border: 1px solid var(--bd); border-radius: 14px; padding: 16px; }.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+@media (max-width: 800px) { .grid { grid-template-columns: 1fr; } }
+textarea, input { width: 100%; background: var(--in); border: 1px solid var(--bd); color: #e5e7eb; padding: 10px; border-radius: 8px; font-size: 0.84rem; outline: none; }
+textarea { min-height: 240px; resize: vertical; line-height: 1.45; }
+textarea:focus, input:focus { border-color: var(--ac); }
+.btns { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0; }
+button.act { background: var(--ac); color: #052e16; border: none; padding: 8px 14px; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 0.82rem; }
+button.sec { background: var(--in); color: var(--txt); border: 1px solid var(--bd); padding: 8px 14px; border-radius: 8px; cursor: pointer; font-size: 0.82rem; }
+.status { font-size: 0.8rem; margin-top: 6px; padding: 6px 10px; border-radius: 6px; display: none; }
+.ok { background: rgba(16,185,129,0.15); color: #34d399; display: block; }
+.err { background: rgba(239,68,68,0.15); color: #f87171; display: block; }
